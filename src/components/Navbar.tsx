@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, Menu, X, ArrowUpRight } from 'lucide-react';
 import { CONTACT_INFO } from '../data/content';
+import { StudioLogo } from './StudioLogo';
 
 interface NavbarProps {
   onConsultationClick?: () => void;
@@ -28,18 +29,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultationClick, onContactCl
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
-          {/* Brand Logo & Name (matching screenshot: round logo badge, HYAT ENTERPRISES, DESIGN ENGINEER BUILD) */}
+          {/* Brand Logo & Name */}
           <a href="#" className="flex items-center gap-3.5 group">
             <div className="w-12 h-12 rounded-full overflow-hidden border border-stone-200/90 p-0.5 bg-white shadow-sm shrink-0 flex items-center justify-center">
-              <img 
-                src="/logo.jpeg" 
-                alt="Hyat Enterprises Logo" 
-                className="w-full h-full object-cover rounded-full"
-              />
+              <StudioLogo className="w-full h-full rounded-full" />
             </div>
             <div className="flex flex-col text-left">
               <span className="text-lg sm:text-xl font-bold font-cinzel text-[#1c1917] tracking-wider group-hover:text-[#b68a35] transition-colors leading-tight">
-                HYAT ENTERPRISES
+                {CONTACT_INFO.brandName.toUpperCase()}
               </span>
               <span className="text-[10px] sm:text-[11px] text-[#7d7364] tracking-[0.2em] uppercase font-medium">
                 DESIGN ENGINEER BUILD
@@ -137,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onConsultationClick, onContactCl
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-semibold bg-[#1c1917] text-white shadow-sm"
             >
               <Phone className="w-4 h-4 text-[#decfa8]" />
-              <span>Call +91 99208 36746</span>
+              <span>Call {CONTACT_INFO.phone}</span>
             </a>
             <a
               href={CONTACT_INFO.whatsappHref}

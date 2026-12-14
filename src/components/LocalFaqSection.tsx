@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, MapPin, Phone, ShieldCheck, HelpCircle, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, MapPin, Phone, ShieldCheck, HelpCircle } from 'lucide-react';
+import { CONTACT_INFO } from '../data/content';
 
 interface FaqItem {
   question: string;
@@ -9,24 +10,24 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    question: "Where is Hyat Enterprises located?",
-    answer: "Our workshop and registered office are located at 2/15, Amir Bi House, Krishna Tower, St Anthony Rd, Vakola, Santacruz East, Mumbai 400055. For on-site consultations and inquiries, please reach out to us at +91 99208 36746.",
-    keywords: ["Vakola", "Santacruz East", "Mumbai 400055", "Workshop"]
+    question: `Where is ${CONTACT_INFO.brandName} located?`,
+    answer: `Our design studio and registered office are located at ${CONTACT_INFO.address}. For on-site consultations and project inquiries, please reach out to us at ${CONTACT_INFO.phone}.`,
+    keywords: ["Santacruz", "Mumbai 400054", "Design Studio"]
   },
   {
-    question: "What makes Hyat Enterprises different from standard interior designers?",
-    answer: "Most interior designers only provide 3D blueprints and outsource actual execution and metalwork to subcontractors. Hyat Enterprises integrates architectural design with in-house structural fabrication, precision iron welding, aluminium sliding systems, and bespoke woodwork under one roof. This single-point accountability eliminates contractor markups, guarantees structural safety, and delivers exceptional finish quality.",
-    keywords: ["In-house Fabrication", "Turnkey Accountability", "Direct Pricing"]
+    question: `What makes ${CONTACT_INFO.brandName} different from standard interior designers?`,
+    answer: `Most interior designers only provide 3D blueprints and outsource actual execution to third-party subcontractors. ${CONTACT_INFO.brandName} integrates architectural design with turnkey contracting, precision woodwork, aluminium sliding systems, and bespoke fabrication under one roof. This single-point accountability eliminates delays and guarantees exceptional finish quality.`,
+    keywords: ["In-house Execution", "Turnkey Accountability", "Transparent Pricing"]
   },
   {
     question: "Do you undertake specialized iron fabrication and safety grills?",
-    answer: "Yes. Structural iron and metal fabrication is one of our core specialties. We design and fabricate custom heavy-gauge window safety grills, laser-cut iron safety doors, structural steel balcony frames, anti-corrosive powder-coated railings, and weather-sealed aluminium sliding window systems built specifically to withstand Mumbai's heavy monsoons.",
+    answer: "Yes. Structural iron and metal fabrication is part of our comprehensive offering. We design and fabricate custom heavy-gauge window safety grills, laser-cut iron safety doors, structural steel balcony frames, anti-corrosive powder-coated railings, and weather-sealed aluminium sliding window systems built specifically to withstand Mumbai's heavy monsoons.",
     keywords: ["Window Safety Grills", "Laser-Cut Doors", "Aluminium Sliding"]
   },
   {
-    question: "Can I commission standalone custom furniture, like iron teapoys or wardrobes?",
-    answer: "Yes, you can commission standalone pieces as well as complete turnkey setups. We handcraft bespoke iron-fabricated teapoy coffee tables with tempered glass or marble tops, ergonomic executive office desks, floor-to-ceiling modular wardrobes with soft-close Blum hardware, TV entertainment units, and custom storage cabinetry.",
-    keywords: ["Iron Teapoy Stand", "Modular Wardrobes", "Custom Joinery"]
+    question: "Can I commission standalone custom furniture, like coffee tables or wardrobes?",
+    answer: "Yes, you can commission standalone pieces as well as complete turnkey setups. We handcraft bespoke accent tables, ergonomic executive office desks, floor-to-ceiling modular wardrobes with soft-close hardware, TV entertainment units, and custom storage cabinetry.",
+    keywords: ["Bespoke Tables", "Modular Wardrobes", "Custom Joinery"]
   },
   {
     question: "What is the typical timeline and process for a flat renovation?",
@@ -35,8 +36,8 @@ const FAQS: FaqItem[] = [
   },
   {
     question: "How do I schedule an on-site consultation or request a cost estimate?",
-    answer: "You can connect with Mr. Gafoor and our engineering team immediately by calling or messaging on WhatsApp at +91 99208 36746, or by filling out the project inquiry form below. We coordinate prompt site visits and transparent quotations.",
-    keywords: ["+91 99208 36746", "Direct Consultation"]
+    answer: `You can connect with our design and engineering team immediately by calling or messaging on WhatsApp at ${CONTACT_INFO.phone}, or by filling out the project inquiry form below. We coordinate prompt site visits and transparent quotations.`,
+    keywords: [CONTACT_INFO.phone, "Direct Consultation"]
   }
 ];
 
@@ -141,9 +142,9 @@ export const LocalFaqSection: React.FC<LocalFaqSectionProps> = ({ onConsultation
               </p>
 
               <div className="p-4 rounded-xl bg-[#fdfaf5] border border-[#ebdcc9] text-sm text-[#3d362e] space-y-2">
-                <div className="font-bold text-[#24201c]">Hyat Enterprises</div>
+                <div className="font-bold text-[#24201c]">{CONTACT_INFO.brandName}</div>
                 <div className="text-xs text-[#615749] leading-relaxed">
-                  2/15, Amir Bi House, Krishna Tower, St Anthony Rd, Sahajeevan Society, Hind Nagar, Vakola, Santacruz East, Mumbai 400055
+                  {CONTACT_INFO.address}
                 </div>
               </div>
 
@@ -160,16 +161,16 @@ export const LocalFaqSection: React.FC<LocalFaqSectionProps> = ({ onConsultation
                 Discuss Your Requirements
               </h4>
               <p className="mt-2 text-sm text-[#d4cdc4] leading-relaxed">
-                Connect directly with Mr. Gafoor to discuss your drawings, architectural layout, safety grill fabrication, or turnkey interior project.
+                Connect directly with our principal designers to discuss your drawings, architectural layout, custom furniture, or turnkey interior project.
               </p>
 
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:+919920836746"
+                  href={CONTACT_INFO.phoneHref}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#b68a35] hover:bg-[#a3792b] text-white text-sm font-semibold transition-colors shadow-sm"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call +91 99208 36746</span>
+                  <span>Call {CONTACT_INFO.phone}</span>
                 </a>
                 <button
                   onClick={onConsultationClick}

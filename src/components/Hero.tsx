@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onConsultationClick }) => {
         <source media="(min-width: 768px)" srcSet="/hero_sunlit_wide.jpg" />
         <img
           src="/hero_sunlit_interior.jpg"
-          alt="Hyat Enterprises Luxury Apartment Interior Mumbai"
+          alt="Aura Studio Interiors Luxury Apartment Interior Santacruz Mumbai"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center scale-100"
         />

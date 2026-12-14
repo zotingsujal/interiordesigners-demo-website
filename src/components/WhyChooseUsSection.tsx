@@ -25,7 +25,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ onConsul
             <span>Our Commitment</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-cinzel text-[#1c1917] tracking-tight">
-            Why Clients Choose Hyat Enterprises
+            Why Clients Choose {CONTACT_INFO.brandName}
           </h2>
           <p className="text-base sm:text-lg text-[#5c5347] font-normal leading-relaxed">
             Delivering structural integrity, meticulous craftsmanship, and dependable turnkey coordination across Mumbai residences and businesses.

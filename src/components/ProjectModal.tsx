@@ -27,7 +27,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
   if (!project) return null;
 
   const handleWhatsApp = () => {
-    const message = `Hello Hyat Enterprises, I would like to inquire about the project: "${project.title}" (${project.location}, category: ${project.categoryLabel}).`;
+    const message = `Hello ${CONTACT_INFO.brandName}, I would like to inquire about the project: "${project.title}" (${project.location}, category: ${project.categoryLabel}).`;
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${CONTACT_INFO.phoneRaw}?text=${encoded}`, '_blank');
   };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, MapPin, Send, CheckCircle, Clock, ShieldCheck, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '../data/content';
+import { StudioLogo } from './StudioLogo';
 
 interface ContactSectionProps {
   initialProjectType?: string;
@@ -53,7 +54,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProjectTy
   };
 
   const handleSendToWhatsApp = () => {
-    const text = `*New Project Enquiry - Hyat Enterprises*%0A%0A*Name:* ${encodeURIComponent(formData.fullName)}%0A*Phone:* ${encodeURIComponent(formData.phone)}%0A*WhatsApp:* ${encodeURIComponent(formData.whatsappNumber || formData.phone)}%0A*Project Type:* ${encodeURIComponent(formData.projectType)}%0A*Location:* ${encodeURIComponent(formData.location)}%0A*Budget:* ${encodeURIComponent(formData.budget)}%0A*Requirements:* ${encodeURIComponent(formData.requirements)}%0A*Preferred Contact:* ${encodeURIComponent(formData.preferredContactMethod)}`;
+    const text = `*New Project Enquiry - ${CONTACT_INFO.brandName}*%0A%0A*Name:* ${encodeURIComponent(formData.fullName)}%0A*Phone:* ${encodeURIComponent(formData.phone)}%0A*WhatsApp:* ${encodeURIComponent(formData.whatsappNumber || formData.phone)}%0A*Project Type:* ${encodeURIComponent(formData.projectType)}%0A*Location:* ${encodeURIComponent(formData.location)}%0A*Budget:* ${encodeURIComponent(formData.budget)}%0A*Requirements:* ${encodeURIComponent(formData.requirements)}%0A*Preferred Contact:* ${encodeURIComponent(formData.preferredContactMethod)}`;
     window.open(`https://wa.me/${CONTACT_INFO.phoneRaw}?text=${text}`, '_blank');
   };
 
@@ -67,7 +68,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProjectTy
             <span>Get in Touch</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-cinzel text-[#1c1917] tracking-tight">
-            Contact Hyat Enterprises
+            Contact {CONTACT_INFO.brandName}
           </h2>
           <p className="text-base text-[#5c5347] font-normal leading-relaxed">
             Reach out directly by phone, WhatsApp, or submit your project details below to schedule an on-site consultation in Mumbai.
@@ -83,11 +84,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProjectTy
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#decfa8] shadow-md space-y-6">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#b68a35]/40 p-0.5 bg-white shadow-sm shrink-0">
-                  <img src="/logo.jpeg" alt="Hyat Enterprises Logo" className="w-full h-full object-cover rounded-lg" />
+                  <StudioLogo className="w-full h-full rounded-lg" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold font-cinzel text-[#1c1917]">
-                    HYAT ENTERPRISES
+                    {CONTACT_INFO.brandName.toUpperCase()}
                   </h3>
                   <p className="text-xs text-[#8c671b] font-semibold">
                     Interior Design • Contracting • Fabrication • Renovation
@@ -95,14 +96,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProjectTy
                 </div>
               </div>
 
-              {/* Exact Address */}
+              {/* Address */}
               <div className="space-y-4 text-sm text-[#473f35] pt-2 border-t border-[#f0e6d6]">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#8c671b] shrink-0 mt-1" />
                   <div>
-                    <span className="font-bold text-[#1c1917] block">Office & Workshop Location</span>
+                    <span className="font-bold text-[#1c1917] block">Studio & Office Location</span>
                     <p className="text-xs leading-relaxed text-[#5c5347] mt-0.5">
-                      2/15, Amir Bi House, Krishna Tower, St Anthony Rd, Sahajeevan Society, Hind Nagar, Vakola, Santacruz East, Mumbai, Maharashtra 400055
+                      {CONTACT_INFO.address}
                     </p>
                   </div>
                 </div>
@@ -173,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProjectTy
                     Thank you. Our team will contact you shortly.
                   </h4>
                   <p className="text-sm text-[#5c5347] max-w-md mx-auto">
-                    We have received your requirements for <strong>{formData.projectType}</strong>. Mr. Gafoor and the Hyat Enterprises team will get back to you promptly.
+                    We have received your requirements for <strong>{formData.projectType}</strong>. Our {CONTACT_INFO.brandName} design team will get back to you promptly.
                   </p>
                   <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
                     <button

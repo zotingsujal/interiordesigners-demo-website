@@ -24,17 +24,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onConsultationClick 
               <div className="aspect-[4/5] overflow-hidden">
                 <img
                   src="/bespoke_showroom_daylight.webp"
-                  alt="Hyat Enterprises Interior & Fabrication Workshop"
+                  alt="Aura Studio Interiors Design and Execution Atelier"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 inset-x-6 text-white space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#f5d796]">
-                  Santacruz East, Mumbai
+                  {CONTACT_INFO.area}
                 </span>
                 <h4 className="text-lg font-bold font-cinzel text-white">
-                  Local Mumbai Execution Atelier
+                  Santacruz Interior Design Studio
                 </h4>
                 <p className="text-xs text-neutral-200 font-light">
                   Fabrication, structural design, and interior contracting under one roof.
@@ -59,7 +59,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onConsultationClick 
           {/* Right Column: Exact Specified Content */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2e9dc] border border-[#dcd0bd] text-[#8c671b] text-xs font-bold uppercase tracking-widest">
-              <span>About Hyat Enterprises</span>
+              <span>About {CONTACT_INFO.brandName}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-cinzel text-[#1c1917] leading-tight">

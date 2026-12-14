@@ -65,7 +65,7 @@ export const LeadGenSection: React.FC<LeadGenSectionProps> = ({ onConsultationCl
         <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-neutral-400 font-medium">
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#decfa8]" />
-            <span>Santacruz East & Vakola Workshop</span>
+            <span>{CONTACT_INFO.area} Design Studio</span>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#decfa8]" />

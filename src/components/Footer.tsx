@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, MessageCircle, ArrowUp } from 'lucide-react';
 import { CONTACT_INFO } from '../data/content';
+import { StudioLogo } from './StudioLogo';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -16,11 +17,11 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#decfa8] bg-white p-0.5 shadow-sm">
-                <img src="/logo.jpeg" alt="Hyat Enterprises Logo" className="w-full h-full object-cover rounded" />
+                <StudioLogo className="w-full h-full rounded" />
               </div>
               <div>
                 <span className="text-lg font-bold font-cinzel text-[#1c1917] tracking-wider block">
-                  HYAT ENTERPRISES
+                  {CONTACT_INFO.brandName.toUpperCase()}
                 </span>
                 {/* Brand slogan */}
                 <p className="text-xs text-[#8c671b] font-bold tracking-widest uppercase">
@@ -115,7 +116,7 @@ export const Footer: React.FC = () => {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-[#ded3be] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-[11px] text-[#7d7365]">
-            © {new Date().getFullYear()} Hyat Enterprises. All rights reserved. Interior Design, Contracting & Fabrication, Mumbai.
+            © {new Date().getFullYear()} {CONTACT_INFO.brandName}. All rights reserved. Interior Design, Contracting & Fabrication, Santacruz, Mumbai.
           </div>
 
           <button

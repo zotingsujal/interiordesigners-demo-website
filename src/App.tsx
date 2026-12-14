@@ -13,7 +13,6 @@ import { LeadGenSection } from './components/LeadGenSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
-import { FloatingActionBar } from './components/FloatingActionBar';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -39,7 +38,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf8f3] text-[#1c1917] flex flex-col selection:bg-[#b68a35] selection:text-white pb-16 sm:pb-0">
+    <div className="min-h-screen bg-[#fbf8f3] text-[#1c1917] flex flex-col selection:bg-[#b68a35] selection:text-white">
       
       {/* Primary Sticky Navigation Header */}
       <Navbar
@@ -63,7 +62,7 @@ export default function App() {
           onSelectCategory={(catTitle) => handleConsultation(catTitle)}
         />
 
-        {/* 4. Why Clients Choose Hyat Enterprises */}
+        {/* 4. Why Clients Choose Aura Studio Interiors */}
         <WhyChooseUsSection
           onConsultationClick={() => handleConsultation('Turnkey Interior')}
         />
@@ -100,11 +99,6 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Floating Low-Middle Action Bar (Draggable with Call Now, WhatsApp, Get Quote matching screenshot) */}
-      <FloatingActionBar
-        onQuoteClick={() => handleConsultation('Turnkey Interior')}
-      />
 
       {/* Project Detail Modal */}
       <ProjectModal
